@@ -4,14 +4,13 @@
 
 **Integration-style**: Test through real interfaces, not mocks of internal parts.
 
-```typescript
-// GOOD: Tests observable behavior
-test("user can checkout with valid cart", async () => {
-  const cart = createCart();
-  cart.add(product);
-  const result = await checkout(cart, paymentMethod);
-  expect(result.status).toBe("confirmed");
-});
+```python
+# GOOD: Tests observable behavior
+def test_user_can_checkout_with_valid_cart():
+    cart = create_cart()
+    cart.add(product)
+    result = checkout(cart, payment_method)
+    assert result.status == "confirmed"
 ```
 
 Characteristics:
@@ -26,52 +25,49 @@ Characteristics:
 
 **Implementation-detail tests**: Coupled to internal structure.
 
-```typescript
-// BAD: Tests implementation details
-test("checkout calls paymentService.process", async () => {
-  const mockPayment = jest.mock(paymentService);
-  await checkout(cart, payment);
-  expect(mockPayment.process).toHaveBeenCalledWith(cart.total);
-});
+```python
+# BAD: Tests implementation details
+def test_checkout_calls_price_calculator():
+    with mock.patch.object(price_calculator, "calculate_total") as mock_calculate_total:
+        checkout(cart, payment_method)
+    mock_calculate_total.assert_called_once_with(cart.items)
 ```
 
 Red flags:
 
 - Mocking internal collaborators
 - Testing private methods
-- Asserting on call counts/order
+- Asserting on call counts/order of internal collaborators
 - Test breaks when refactoring without behavior change
 - Test name describes HOW not WHAT
 - Verifying through external means instead of interface
 
-```typescript
-// BAD: Bypasses interface to verify
-test("createUser saves to database", async () => {
-  await createUser({ name: "Alice" });
-  const row = await db.query("SELECT * FROM users WHERE name = ?", ["Alice"]);
-  expect(row).toBeDefined();
-});
+```python
+# BAD: Bypasses interface to verify
+def test_create_user_saves_to_database():
+    create_user(name="Alice")
+    row = db.execute("SELECT * FROM users WHERE name = ?", ("Alice",)).fetchone()
+    assert row is not None
 
-// GOOD: Verifies through interface
-test("createUser makes user retrievable", async () => {
-  const user = await createUser({ name: "Alice" });
-  const retrieved = await getUser(user.id);
-  expect(retrieved.name).toBe("Alice");
-});
+
+# GOOD: Verifies through interface
+def test_create_user_makes_user_retrievable():
+    user = create_user(name="Alice")
+    retrieved = get_user(user.id)
+    assert retrieved.name == "Alice"
 ```
 
 **Tautological tests**: Expected value restates the implementation, so the test passes by construction.
 
-```typescript
-// BAD: Expected value is recomputed the way the code computes it
-test("calculateTotal sums line items", () => {
-  const items = [{ price: 10 }, { price: 5 }];
-  const expected = items.reduce((sum, i) => sum + i.price, 0);
-  expect(calculateTotal(items)).toBe(expected);
-});
+```python
+# BAD: Expected value is recomputed the way the code computes it
+def test_calculate_total_sums_line_items():
+    items = [LineItem(price=10), LineItem(price=5)]
+    expected = sum(item.price for item in items)
+    assert calculate_total(items) == expected
 
-// GOOD: Expected value is an independent, known literal
-test("calculateTotal sums line items", () => {
-  expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
-});
+
+# GOOD: Expected value is an independent, known literal
+def test_calculate_total_sums_line_items():
+    assert calculate_total([LineItem(price=10), LineItem(price=5)]) == 15
 ```

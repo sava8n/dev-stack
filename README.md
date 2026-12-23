@@ -17,7 +17,7 @@ hooks/
   hooks.json          # hook config (auto-loaded)
   scripts/            # hook scripts
     protect-secrets.mjs
-.mcp.json             # MCP servers started with the plugin (drawio, context7)
+.mcp.json             # MCP servers started with the plugin (drawio, context7, github)
 ```
 
 Components are discovered from these default folders, so `plugin.json` doesn't list them.
@@ -33,6 +33,7 @@ Use `${CLAUDE_PLUGIN_ROOT}` in hook and MCP commands to refer to the plugin fold
 | Hook | `PreToolUse` → `protect-secrets.mjs` | Blocks Write/Edit on `.env`, keys, credentials |
 | MCP | `drawio` → [`@drawio/mcp`](https://github.com/jgraph/drawio-mcp) | Official draw.io server: create, open and edit diagrams (XML, Mermaid, CSV, local `.drawio` files) |
 | MCP | `context7` → `https://mcp.context7.com/mcp` | Hosted Context7: up-to-date library docs (`resolve-library-id`, `query-docs`) |
+| MCP | `github` → [`https://api.githubcopilot.com/mcp/`](https://github.com/github/github-mcp-server) | Official hosted GitHub server: repositories, issues, pull requests |
 
 Requires Node.js 18+. The `drawio` server is fetched with `npx` on first start (needs network once),
 pinned to a fixed version in `.mcp.json`. Bump the pin deliberately after checking the release.
@@ -41,6 +42,10 @@ pinned to a fixed version in `.mcp.json`. Bump the pin deliberately after checki
 (about 200 requests/day has been observed), so heavy use may get rate-limited. To use your own
 free key from context7.com/dashboard, add `"headers": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" }`
 to the `context7` entry and export the variable in your shell. Never commit a key.
+
+`github` needs a GitHub personal access token in the `GITHUB_PAT` environment variable; without it
+the server fails to connect. Create a fine-grained token at github.com/settings/personal-access-tokens
+with only the repositories and permissions you need, and export it in your shell. Never commit it.
 
 ## Develop locally
 
