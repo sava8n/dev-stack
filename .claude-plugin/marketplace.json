@@ -1,0 +1,16 @@
+{
+  "name": "dev-stack",
+  "owner": {
+    "name": "Volodymyr Savchenko"
+  },
+  "metadata": {
+    "description": "Marketplace for the dev-stack Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "dev-stack",
+      "source": "./",
+      "description": "Development stack plugin for Claude Code: subagents, skills, hooks and MCP servers."
+    }
+  ]
+}

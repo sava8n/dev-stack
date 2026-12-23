@@ -1,0 +1,10 @@
+{
+  "name": "dev-stack",
+  "version": "0.1.0",
+  "description": "Development stack plugin for Claude Code: subagents, skills, hooks and MCP servers.",
+  "author": {
+    "name": "Volodymyr Savchenko"
+  },
+  "license": "UNLICENSED",
+  "keywords": ["dev", "workflow"]
+}
