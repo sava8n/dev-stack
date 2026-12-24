@@ -47,6 +47,20 @@ to the `context7` entry and export the variable in your shell. Never commit a ke
 the server fails to connect. Create a fine-grained token at github.com/settings/personal-access-tokens
 with only the repositories and permissions you need, and export it in your shell. Never commit it.
 
+## How the skills fit together
+
+```mermaid
+flowchart LR
+    idea([Idea]) --> interview["interview: settle the decisions"]
+    interview --> question{"Unsure it works or looks right?"}
+    question -->|Yes| prototype["prototype: try it out"]
+    prototype --> tdd["tdd: build it test-first"]
+    question -->|No| tdd
+    tdd --> review["code-reviewer: check the diff"]
+```
+
+Each one also works on its own. `eli5` and `style-guide` can help at any step.
+
 ## Develop locally
 
 Load the plugin straight from this folder:
