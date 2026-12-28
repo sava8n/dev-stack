@@ -16,11 +16,11 @@ Match the effort to the change. For a small one, such as a new endpoint that fol
    - **Non-functional**: load, speed, reliability, security, cost and so on. See [references/quality-attributes.md](references/quality-attributes.md).
 2. **Study what exists.** Read the code the change touches, and note its structure, conventions, terms and constraints. Fit the design to them unless they're the problem being solved. For a new project, find out what is already decided, such as the language, the platform or the systems it must work with.
 3. **Find what drives the design.** Pick out the few requirements that rule options in or out, such as "must survive a provider outage". These decide the design; the rest only have to be met.
-4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
+4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs. Settle every open decision before going on: use the `prototype` skill when trying it out would answer it, or the `interview` skill when it's the user's decision. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
 5. **Work out the design**: the modules and what each is responsible for, their interfaces, the data and who owns it, the main flows, what happens on failure, and how it will be tested. Stay at the level of structure and contracts, and leave implementation details to whoever builds it.
 6. **Draw it.** Include diagrams that show the important aspects, such as structure, main flows and data. If the design adds or changes interfaces or classes, include a high-level class diagram of them. When existing code changes, show what is added, changed and removed. See [references/diagrams.md](references/diagrams.md).
 7. **Check it** against the list below.
-8. **Present it.** Save larger designs as `.shelf/design/<topic>.md` in the project root, following [assets/design-template.md](assets/design-template.md). Give the user a short summary, the decisions that need their input, and the path.
+8. **Present it.** Save designs as `.dev-stack/design/<topic>.md` in the project root, following [assets/design-template.md](assets/design-template.md). Give the user a short summary, the main decisions made, and the path.
 
 ## What to focus on
 
@@ -42,6 +42,7 @@ Read the ones the design needs:
 - [references/hexagonal.md](references/hexagonal.md): keeping business logic separate from external systems through ports and adapters.
 - [references/clean.md](references/clean.md): organizing complex business rules in layers, independent of technology.
 - [references/event-driven.md](references/event-driven.md): parts that react to events, and what to plan for.
+- [references/frontend-rules.md](references/frontend-rules.md): React and Redux rules that shape components, state and data flow.
 - [references/diagrams.md](references/diagrams.md): choosing diagrams, and showing what changes.
 
 These are guides, not rules. Hexagonal, clean and event-driven are options to weigh against simpler ones, and often none of them is needed. Use a pattern when a requirement calls for it, and name that requirement. "It's cleaner" or "we may need it later" isn't one.
@@ -54,7 +55,8 @@ These are guides, not rules. Hexagonal, clean and event-driven are options to we
 - The diagrams match the text and render.
 - Each main flow works from start to finish, including when a step fails.
 - Existing data and callers have a way to move to the new design.
-- Assumptions and open questions are written down, not hidden in the design.
+- No decision is left for the user. If one came up along the way, go back and settle it.
+- Assumptions and risks are written down, not hidden in the design.
 
 ## Glossary
 

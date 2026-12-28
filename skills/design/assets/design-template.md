@@ -70,6 +70,6 @@
 
 <In order. Each step leaves the system working. Include data migration, rollout and rollback where they matter.>
 
-## Risks and open questions
+## Risks
 
-- <risk or question, and who or what can settle it>
+- <what could go wrong, and how to notice or limit it>
