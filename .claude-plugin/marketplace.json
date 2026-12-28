@@ -8,7 +8,7 @@
     {
       "name": "dev-stack",
       "source": "./",
-      "description": "An opinionated development flow with fewer WTFs per second.",
+      "description": "An opinionated development flow with fewer WTFs per minute.",
       "category": "development",
       "tags": ["workflow", "agents", "skills", "spec", "design", "tdd", "debugging", "code-review", "documentation"]
     }

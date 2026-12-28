@@ -1,12 +1,13 @@
 {
   "name": "dev-stack",
   "version": "0.1.0",
-  "description": "An opinionated development flow with fewer WTFs per second.",
+  "description": "An opinionated development flow with fewer WTFs per minute.",
   "author": {
     "name": "Volodymyr Savchenko"
   },
   "homepage": "https://github.com/sava8n/dev-stack",
   "repository": "https://github.com/sava8n/dev-stack",
+  "privacyPolicyUrl": "https://github.com/sava8n/dev-stack#privacy",
   "license": "MIT",
   "icon": "./assets/logo.png",
   "keywords": [
