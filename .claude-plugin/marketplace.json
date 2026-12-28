@@ -1,16 +1,16 @@
 {
   "name": "dev-stack",
+  "description": "Skills and agents for an opinionated development flow.",
   "owner": {
     "name": "Volodymyr Savchenko"
-  },
-  "metadata": {
-    "description": "Marketplace for the dev-stack Claude Code plugin."
   },
   "plugins": [
     {
       "name": "dev-stack",
       "source": "./",
-      "description": "Development stack plugin for Claude Code: subagents, skills, hooks and MCP servers."
+      "description": "An opinionated development flow with fewer WTFs per second.",
+      "category": "development",
+      "tags": ["workflow", "agents", "skills", "spec", "design", "tdd", "debugging", "code-review", "documentation"]
     }
   ]
 }

@@ -10,7 +10,7 @@ Add a diagram when it shows something faster than text: how parts connect, the o
 | The life of an order, job or request    | State diagram         |
 | Data models and their relations         | ER diagram            |
 
-Use the format the project already uses. Otherwise use Mermaid: it lives in the Markdown file and is easy to review and update. Use draw.io when the layout matters or the diagram is too complex for Mermaid, and commit the source file next to the exported image.
+Use the format the project already uses. Otherwise use Mermaid: it lives in the Markdown file and is easy to review and update.
 
 - **One idea per diagram.** Past about 12 boxes, split it into an overview and details.
 - **Use the same names** as the text and the code.
