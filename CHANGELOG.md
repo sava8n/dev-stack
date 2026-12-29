@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 (2026-12-29)
+
+You now manage the flow yourself, one skill at a time, instead of handing the whole task to `lead`.
+
+### Added
+
+- The `implement` skill builds a change in your conversation and has `reviewer` check it.
+
+### Changed
+
+- The `analyst` agent is now called `researcher`.
+- `researcher` and `reviewer` now run on Opus with high effort, instead of your session's model and effort.
+
+### Removed
+
+- The `lead` skill. Start with `interview`, or with `implement` for a small change.
+- The `engineer` agent. Use `implement`.
+- The `tech-writer` agent. Use `docs`.
+
 ## 0.1.0 (2026-12-28)
 
 First release.

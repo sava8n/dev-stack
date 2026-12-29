@@ -16,21 +16,21 @@ Match the effort to the change. For a small one, such as a new endpoint that fol
    - **Non-functional**: load, speed, reliability, security, cost and so on. See [references/quality-attributes.md](references/quality-attributes.md).
 2. **Study what exists.** Read the code the change touches, and note its structure, conventions, terms and constraints. Fit the design to them unless they're the problem being solved. For a new project, find out what is already decided, such as the language, the platform or the systems it must work with.
 3. **Find what drives the design.** Pick out the few requirements that rule options in or out, such as "must survive a provider outage". These decide the design; the rest only have to be met.
-4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs. Settle every open decision before going on: use the `prototype` skill when trying it out would answer it, or the `interview` skill when it's the user's decision. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
+4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs. Settle every open decision before going on: use the `researcher` agent when it needs research, the `prototype` skill when trying it out would answer it, or the `interview` skill when it's the user's decision. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
 5. **Work out the design**: the modules and what each is responsible for, their interfaces, the data and who owns it, the main flows, what happens on failure, and how it will be tested. Stay at the level of structure and contracts, and leave implementation details to whoever builds it.
 6. **Draw it.** Include diagrams that show the important aspects, such as structure, main flows and data. If the design adds or changes interfaces or classes, include a high-level class diagram of them. When existing code changes, show what is added, changed and removed. See [references/diagrams.md](references/diagrams.md).
 7. **Check it** against the list below.
-8. **Present it.** Save designs as `.dev-stack/design/<topic>.md` in the project root, following [assets/design-template.md](assets/design-template.md). Give the user a short summary, the main decisions made, and the path.
+8. **Present it.** Save designs as `.dev-stack/design/<task>.md` in the project root, following [assets/design-template.md](assets/design-template.md). For `<task>`, use the same name as the spec file, or a short new one such as `order-export` if there is no spec. Give the user a short summary, the main decisions made, and the path. Ask them to approve it or say what to change.
 
 ## What to focus on
 
-| Designing        | Pay attention to                                                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| New feature      | Where it fits in the existing structure, and what it changes for current callers and data          |
-| Refactoring      | What hurts now, what must keep behaving the same, and small steps that each leave the code working |
-| Pipeline         | Stages and the data between them, reruns, partial failure, late or bad data, monitoring            |
-| Integration, API | The contract, errors, timeouts, retries, authentication, versioning                                |
-| Whole project    | Main parts and their boundaries, data ownership, deployment, and what can be decided later         |
+| Designing        | Pay attention to                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New feature      | Where it fits in the existing structure, and what it changes for current callers and data                                                            |
+| Refactoring      | What hurts now, what must keep behaving the same, and small steps that each leave the code working                                                   |
+| Pipeline         | Stages and the data between them, reruns, partial failure, late or bad data, monitoring                                                              |
+| Integration, API | The contract, errors, timeouts, retries, authentication, versioning                                                                                  |
+| Whole project    | Main parts and their boundaries, data ownership, deployment, what can be decided later, and a thin version that works from end to end to build first |
 
 ## References
 

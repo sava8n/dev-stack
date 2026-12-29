@@ -1,6 +1,8 @@
 ---
 name: reviewer
 description: Reviews a code change with fresh eyes for whether it does what was asked and whether it's written well. Use after code was written or changed, before it's merged, or when the user asks for a review of a diff, branch or file.
+model: opus
+effort: high
 color: orange
 disallowedTools: Edit, NotebookEdit
 skills:

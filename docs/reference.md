@@ -4,13 +4,7 @@ Look up what each skill and agent does, and where each one writes its output. Fo
 
 ## Skills
 
-Start a skill with `/dev-stack:<name>`. Claude can also start every skill except `lead`. Each name below links to the skill's source.
-
-### [`lead`](../skills/lead/SKILL.md)
-
-Leads a task from idea to reviewed code. Only you can start it.
-
-**Output:** code, and the files of the steps that it runs.
+Start a skill with `/dev-stack:<name>`. Claude can also start a skill when a task matches its description. Each name below links to the skill's source.
 
 ### [`interview`](../skills/interview/SKILL.md)
 
@@ -29,6 +23,14 @@ Turns the conversation into a spec. It does not ask new questions. It lists what
 Compares options and works out how to build something.
 
 **Output:** a [design file](#design-file), or a few paragraphs in the chat for a small change.
+
+### [`implement`](../skills/implement/SKILL.md)
+
+Builds a change from a spec, a design, or a clear request, then has `reviewer` check it. `implement` fixes the must-fix findings, for up to two rounds. It skips the review for a trivial change, such as a typo.
+
+It uses `style-guide` for all code, `tdd` when the change has behavior worth testing, and `bugfix` for bugs. It does not commit unless asked.
+
+**Output:** code and tests, and a [review file](#review-file).
 
 ### [`research`](../skills/research/SKILL.md)
 
@@ -88,33 +90,23 @@ Gives the writing rules for docs, pull requests, and commit messages.
 
 Start an agent with `@agent-dev-stack:<name>`. Claude can also start an agent when a task matches its description. Each name below links to the agent's source.
 
-### [`analyst`](../agents/analyst.md)
+### [`researcher`](../agents/researcher.md)
 
 Researches a question and reports the findings with sources. It does not change the project's code.
 
 - **Give it:** the question, what the answer is for, and any limits.
-- **Skills it uses:** `research`. When they fit the question, also `prototype` to test something by running it, and `council` to compare several reasonable answers.
+- **Skills it uses:** `research`. When they fit the question, it also uses `prototype` to test something by running it, and `council` to compare several reasonable answers.
 
-### [`engineer`](../agents/engineer.md)
-
-Writes and fixes code, with tests where they are needed. It does not commit unless asked.
-
-- **Give it:** a spec, a bug report, or a clear request. Add the design or the review if there is one.
-- **Skills it uses:** `style-guide` for all code, `tdd` when the change has behavior worth testing, and `bugfix` for bugs.
+**Output:** a [research file](#research-file) and a [report](#report-status).
 
 ### [`reviewer`](../agents/reviewer.md)
 
 Checks a change and reports the problems. It does not fix them.
 
-- **Give it:** what the change should do. Say what to review if it is not the uncommitted changes.
+- **Give it:** what the change should do. Without that, it stops with `needs input`. Say what to review if it is not the uncommitted changes.
 - **Skills it uses:** `style-guide` to judge the code, and `tdd` to judge the tests.
 
-### [`tech-writer`](../agents/tech-writer.md)
-
-Writes and updates docs. It does not change code.
-
-- **Give it:** what to document, where to put it, and what changed.
-- **Skills it uses:** `docs` for what to write, and `technical-writing` for how it reads.
+**Output:** a [review file](#review-file) if it has a task name, and a [report](#report-status).
 
 ### Report status
 
@@ -126,7 +118,7 @@ Each agent ends with a report that has one of these statuses:
 
 ## Output files
 
-All paths start at your project root. In a `lead` run, the spec, design, review, and status files share one short task name, such as `order-export`.
+All paths start at your project root. `<task>` and `<topic>` are short names, such as `order-export`. The spec, design, and review of one task share the same `<task>` name.
 
 ### Spec file
 
@@ -138,7 +130,7 @@ Says what is needed and why.
 
 `.dev-stack/design/<task>.md`, written by `design`.
 
-Says how to build it, and records the decisions behind it.
+Says how to build it, and records the decisions behind it. When the design is built in steps, `implement` marks each finished step in this file, so that a later session can continue.
 
 ### Research file
 
@@ -152,23 +144,17 @@ Answers a question, with sources.
 
 Holds the verdict, the findings, and the checks that ran. A new review replaces the old one. Without a task name, `reviewer` writes no file and puts the review in its report.
 
-### Status file
-
-`.dev-stack/status/<task>.md`, written by `lead`.
-
-Holds the state of a longer task, so that a later session can continue it.
-
 ### Council files
 
-Written by `council`:
+`council` writes these files:
 
-- `.dev-stack/council/<topic>/candidate-<n>.md` holds the result of one agent.
-- `.dev-stack/council/<topic>/result.md` holds the combined result.
+- `.dev-stack/council/<topic>/candidate-<n>.md` holds the result of one agent. For code, each agent works in a separate git worktree instead.
+- `.dev-stack/council/<topic>/result.md` holds the combined result, unless you choose another place for it.
 
 ## MCP server
 
 ### `context7`
 
-The plugin connects to `https://mcp.context7.com/mcp`. `engineer` uses it to look up library documentation. If the server is not available, `engineer` checks the installed package or the official docs.
+The plugin connects to `https://mcp.context7.com/mcp`. `implement` uses it to look up library documentation. If the server is not available, `implement` checks the installed package or the official docs.
 
 The connection is defined in [`.mcp.json`](../.mcp.json).

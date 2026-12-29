@@ -1,99 +1,100 @@
 # How the flow works
 
-This page follows a task through `lead`, from your request to the result. Read it to know what runs at each step and where you decide.
+This page follows a task from your request to the result. Read it to know what each stage does and where you decide.
 
 ## The flow at a glance
 
-Each box names who does the work. `lead` runs in your conversation. `analyst`, `engineer`, `reviewer`, and `tech-writer` are agents, and each starts with a fresh context. The diagram shows a new feature, which uses every step. For other kinds of tasks, `lead` [skips or changes steps](../skills/lead/playbooks/).
+You manage the flow. Each stage is a skill that you start when you are ready for it, and it runs in your conversation, so you can discuss the work and change direction at any point.
+
+Two agents help, and each starts with a fresh context:
+
+- `researcher` keeps long research out of your conversation.
+- `reviewer` judges the code without knowing how it was written.
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 30}}}%%
 flowchart LR
+  task(["Your task"])
+
   subgraph S1["1. Spec"]
     direction TB
-    request(["<b>You</b><br/>task"])
-    interview["<b>lead</b><br/>interview"]
-    analyst1["<b>analyst</b><br/>research"]
-    spec["<b>lead</b><br/>spec"]
-    okSpec{{"<b>You</b><br/>approve"}}
-    request --> interview
-    interview <-.->|questions| analyst1
-    interview --> spec
-    spec --> okSpec
-    okSpec -->|changes| interview
+    interview["<b>interview</b><br/>settles the decisions"] ---> tospec["<b>to-spec</b><br/>writes the spec file"]
+    interview -->|next questions| interview
   end
 
   subgraph S2["2. Design"]
     direction TB
-    design["<b>lead</b><br/>design"]
-    analyst2["<b>analyst</b><br/>research"]
-    okDesign{{"<b>You</b><br/>approve"}}
-    design <-.->|questions| analyst2
-    design --> okDesign
-    okDesign -->|changes| design
+    design["<b>design</b><br/>works out how to build it,<br/>with interview<br/>and prototype"]
+    design -->|your changes| design
   end
 
-  subgraph S3["3. Implementation and 4. Review"]
+  subgraph S3["3. Implementation"]
     direction TB
-    engineer["<b>engineer</b><br/>code and tests"]
-    reviewer["<b>reviewer</b><br/>review"]
-    engineer -->|changes| reviewer
-    reviewer -->|must-fix, max 2 rounds| engineer
+    implement["<b>implement</b><br/>writes code and tests"]
+    implement -->|review fixes,<br/>max 2 rounds| implement
   end
 
-  subgraph S4["5. Result and 6. Docs"]
-    direction TB
-    result["<b>lead</b><br/>report"]
-    decide{{"<b>You</b><br/>docs?"}}
-    writer["<b>tech-writer</b><br/>docs"]
-    done(["Done"])
-    result --> decide
-    decide -->|yes| writer
-    decide -->|no| done
-    writer --> done
+  docs["<b>4. docs</b><br/>if needed"]
+
+  subgraph A1["Agent"]
+    researcher(["researcher"])
   end
 
-  S1 -->|approved| S2
-  S2 -->|approved| S3
-  S3 -->|approved| S4
+  subgraph A2["Agent"]
+    reviewer(["reviewer"])
+  end
+
+  task --> S1
+  S1 <-.-> researcher
+  researcher <-.-> S2
+  S1 -->|"you approve,<br/>larger change"| S2
+  S3 <-.-> reviewer
+  S2 -->|you approve| S3
+  S1 -->|"you approve, fits<br/>the existing structure"| S3
+  task -->|small and clear| S3
+  S3 --> docs
 ```
 
-The steps pass their results through files in `.dev-stack/` in your project root. You can read and edit them. The [output files reference](reference.md#output-files) lists them.
+The stages pass their results through files in `.dev-stack/` in your project root. You can read and edit them. The [output files reference](reference.md#output-files) lists them.
 
-## The steps
+## Choose your stages
+
+Use the stages that the task needs:
+
+| Task | Stages |
+| ---- | ------ |
+| Small, clear change | `implement` |
+| Bug | `implement`, or `bugfix` alone to skip the review |
+| Feature that fits the existing structure | `interview`, `to-spec`, `implement` |
+| Larger feature, refactoring, or new project | `interview`, `to-spec`, `design`, `implement` |
+
+If the conversation has become long, you can start a new session before `implement`. Give it the paths to the spec and the design, if you have them. The files hold what was agreed, so nothing else needs to carry over.
+
+## The stages
 
 ### 1. Spec
 
-`lead` reads the code that the task touches. Then it uses the `interview` skill to settle the problem, what should change, what must stay the same, and what counts as done. It skips the interview when the change is trivial and there is nothing to ask.
-
-Next, `lead` writes the spec with the `to-spec` skill and waits for your approval. If you want changes, `lead` settles them with you in the interview and updates the spec. Every task gets a spec.
+`interview` settles the problem, what should change, what must stay the same, and what counts as done. It asks questions in rounds, each with a recommended answer. `to-spec` then writes the decisions down as a spec. Check it before you go on.
 
 ### 2. Design
 
-`lead` works out the approach with the `design` skill and waits for your approval. The design covers the parts, their interfaces, the main flows, and the order to build them in.
+`design` compares options and works out the parts, their interfaces, the main flows, and the order to build them in. When a decision is yours, it uses `interview` to ask you. When trying something out would answer a question, it uses `prototype`. At the end, it asks you to approve the result.
 
 ### 3. Implementation
 
-`engineer` builds from the spec and the design. It runs the related tests, and the project's formatter and linter if the project has them. If the design has steps that each work alone, `lead` has them built and reviewed one at a time.
+`implement` builds from what you give it: a spec, a design, or a request. It runs the related tests, and the project's formatter and linter if the project has them. If the design has steps that each work alone, it builds and reviews them one at a time.
 
-### 4. Review
-
-`reviewer` answers two separate questions:
+It then starts `reviewer`, which answers two separate questions:
 
 - **Spec:** does the change do what was asked, and does it work?
 - **Standards:** is the code written well?
 
 `reviewer` gets the spec but not the design or an earlier review. It judges the change against what you asked for, not against the plan. It must prove a bug with a failing test, a command and its output, or an exact input that gives a wrong result.
 
-Each finding is either must-fix or optional. Must-fix findings go back to the same `engineer`. A new `reviewer` then checks the whole change again. After two rounds of fixes, `lead` stops and shows you what is left, with options.
+Each finding is either must-fix or optional. `implement` fixes the must-fix findings, and a new `reviewer` checks the whole change again. After two rounds of fixes, `implement` stops and shows you what is left, with options.
 
-Optional findings do not start another round. `lead` lists them in the result.
+At the end, `implement` tells you what was built or fixed, how it was checked, and what was not checked. It also lists assumptions, optional findings, and open questions. It commits, pushes, or opens a pull request only when you ask.
 
-### 5. Result
+### 4. Docs
 
-`lead` tells you what was built or fixed, how it was checked, and what was not checked. It also lists assumptions, optional findings, and open questions.
-
-`lead` commits, pushes, or opens a pull request only when you ask.
-
-### 6. Docs
-
-`lead` asks whether you want docs if they would help. If you do, `tech-writer` documents the finished code.
+If the change needs documentation, `docs` writes it from the finished code.
