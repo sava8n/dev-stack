@@ -21,7 +21,7 @@ Track the phases as a task list: Frame, Fan out, Cross-judge, Pick, Graft, Verif
    - **By approach or sources**, for research and design.
    - **By model**, if several are available.
    - **Not at all**, when independent attempts at the same thing are enough.
-5. **Give each candidate its own place to write**, so they don't affect each other: `.dev-stack/council/<topic>/candidate-<n>.md` in the project root, or a separate git worktree for code.
+5. **Give each candidate its own place to write**, so they don't affect each other: `.sstack/council/<topic>/candidate-<n>.md` in the project root, or a separate git worktree for code.
 
 ## B. Fan out
 
@@ -58,7 +58,7 @@ Check the combined result as you would any other work: check key facts against t
 
 ## Result
 
-Save the combined result as `.dev-stack/council/<topic>/result.md`, or where the user wants it. Give the user the result itself first, in short, followed by:
+Save the combined result as `.sstack/council/<topic>/result.md`, or where the user wants it. Give the user the result itself first, in short, followed by:
 
 - which candidate was the base and why, and what the judge said
 - what was taken from the others, and what was rejected

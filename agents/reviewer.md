@@ -42,7 +42,7 @@ If you weren't told what the change should do, don't review it or guess from the
 - **Optional:** everything else, such as small improvements, matters of taste, and style breaches that were there before the change.
 - **Report only what matters.** Finding nothing is a valid result.
 
-Write `.dev-stack/review/<task>.md`, replacing an earlier review:
+Write `.sstack/review/<task>.md`, replacing an earlier review:
 
 - **Verdict:** `approved`, or `changes needed` if anything must be fixed
 - **Spec** and **Standards:** the findings for each under its own heading, most serious first. Give each finding its location, the problem, the proof, a suggested fix, and whether it must be fixed

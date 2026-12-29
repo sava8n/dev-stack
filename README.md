@@ -1,10 +1,10 @@
-# dev-stack
+# sstack
 
 An opinionated development flow for Claude Code, with fewer WTFs per minute.
 
 An old joke says that the only valid measure of code quality is the number of WTFs per minute in a code review. Code written by an agent earns them in familiar ways. It solves the wrong problem, adds things that nobody asked for, or hides a bug instead of fixing it.
 
-dev-stack is built to catch these problems early. You lead the work through four stages, and use only the ones that the task needs:
+sstack is built to catch these problems early. You lead the work through four stages, and use only the ones that the task needs:
 
 1. **Spec:** you agree with Claude on what is needed.
 2. **Design:** you agree on how to build it.
@@ -21,33 +21,33 @@ You start each stage with a skill. To learn how to use them:
 Run these commands in your terminal:
 
 ```bash
-claude plugin marketplace add sava8n/dev-stack
+claude plugin marketplace add sava8n/sstack
 ```
 
 ```bash
-claude plugin install dev-stack@dev-stack
+claude plugin install sstack@sava8n
 ```
 
 If a Claude Code session is already open, run `/reload-plugins` in it.
 
-To install from a local checkout, give the first command the path to the checkout instead of `sava8n/dev-stack`.
+To install from a local checkout, give the first command the path to the checkout instead of `sava8n/sstack`.
 
 The plugin connects to the [Context7](https://context7.com) MCP server to look up library documentation. It needs no other setup.
 
-> **Note:** The plugin saves its [working files](docs/reference.md#output-files), such as specs and reviews, in a `.dev-stack/` folder in the root of your project. Add `.dev-stack/` to the project's `.gitignore`.
+> **Note:** The plugin saves its [working files](docs/reference.md#output-files), such as specs and reviews, in a `.sstack/` folder in the root of your project. Add `.sstack/` to the project's `.gitignore`.
 
 ## Update
 
 1. Refresh the marketplace.
 
    ```bash
-   claude plugin marketplace update dev-stack
+   claude plugin marketplace update sava8n
    ```
 
 2. Update the plugin.
 
    ```bash
-   claude plugin update dev-stack@dev-stack
+   claude plugin update sstack@sava8n
    ```
 
 3. Start a new session, or run `/reload-plugins` in an open one.
@@ -56,4 +56,4 @@ If you installed from a local checkout, run `git pull` in the checkout instead o
 
 ## Privacy
 
-dev-stack does not collect any data itself. When Claude looks up library documentation through Context7, the library name and the search question are sent to that service. Upstash runs Context7, and the [Upstash privacy policy](https://upstash.com/trust/privacy) applies.
+sstack does not collect any data itself. When Claude looks up library documentation through Context7, the library name and the search question are sent to that service. Upstash runs Context7, and the [Upstash privacy policy](https://upstash.com/trust/privacy) applies.

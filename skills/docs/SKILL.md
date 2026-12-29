@@ -40,7 +40,7 @@ See [references/doc-types.md](references/doc-types.md) for what goes into each. 
 - **Document what the code does,** not what it seems meant to do. If the two differ, tell the user.
 - **Don't invent reasons.** When the code or history doesn't show why something was built this way, ask the user or leave it out.
 - **One home per fact.** Explain a thing in one place and link to it from the others, so a change needs one edit.
-- **Don't link to files in `.dev-stack/`.** They're working notes and aren't part of the project. Specs and designs there show what was planned and why, but the code shows what is true.
+- **Don't link to files in `.sstack/`.** They're working notes and aren't part of the project. Specs and designs there show what was planned and why, but the code shows what is true.
 - **Leave out secrets,** internal credentials and real customer data. Use made-up values in examples.
 
 ## Before finishing

@@ -1,10 +1,10 @@
-# dev-stack reference
+# sstack reference
 
 Look up what each skill and agent does, and where each one writes its output. For how they work together, see [How the flow works](flow.md).
 
 ## Skills
 
-Start a skill with `/dev-stack:<name>`. Claude can also start a skill when a task matches its description, except for `to-spec`, `design`, `implement`, and `docs`. Only you can start those. Each name below links to the skill's source.
+Start a skill with `/sstack:<name>`. Claude can also start a skill when a task matches its description, except for `to-spec`, `design`, `implement`, and `docs`. Only you can start those. Each name below links to the skill's source.
 
 ### [`interview`](../skills/interview/SKILL.md)
 
@@ -88,7 +88,7 @@ Gives the writing rules for specific texts, pull requests, and commit messages.
 
 ## Agents
 
-Start an agent with `@agent-dev-stack:<name>`. Claude can also start an agent when a task matches its description. Each name below links to the agent's source.
+Start an agent with `@agent-sstack:<name>`. Claude can also start an agent when a task matches its description. Each name below links to the agent's source.
 
 ### [`researcher`](../agents/researcher.md)
 
@@ -122,25 +122,25 @@ All paths start at your project root. `<task>` and `<topic>` are short names, su
 
 ### Spec file
 
-`.dev-stack/spec/<task>.md`, written by `to-spec`.
+`.sstack/spec/<task>.md`, written by `to-spec`.
 
 Says what is needed and why.
 
 ### Design file
 
-`.dev-stack/design/<task>.md`, written by `design`.
+`.sstack/design/<task>.md`, written by `design`.
 
 Says how to build it, and records the decisions behind it. When the design is built in steps, `implement` marks each finished step in this file, so that a later session can continue.
 
 ### Research file
 
-`.dev-stack/research/<topic>.md`, written by `research`.
+`.sstack/research/<topic>.md`, written by `research`.
 
 Answers a question, with sources.
 
 ### Review file
 
-`.dev-stack/review/<task>.md`, written by `reviewer`.
+`.sstack/review/<task>.md`, written by `reviewer`.
 
 Holds the verdict, the findings, and the checks that ran. A new review replaces the old one. Without a task name, `reviewer` writes no file and puts the review in its report.
 
@@ -148,8 +148,8 @@ Holds the verdict, the findings, and the checks that ran. A new review replaces 
 
 `council` writes these files:
 
-- `.dev-stack/council/<topic>/candidate-<n>.md` holds the result of one agent. For code, each agent works in a separate git worktree instead.
-- `.dev-stack/council/<topic>/result.md` holds the combined result, unless you choose another place for it.
+- `.sstack/council/<topic>/candidate-<n>.md` holds the result of one agent. For code, each agent works in a separate git worktree instead.
+- `.sstack/council/<topic>/result.md` holds the combined result, unless you choose another place for it.
 
 ## MCP server
 

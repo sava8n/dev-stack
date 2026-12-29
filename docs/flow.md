@@ -55,7 +55,7 @@ flowchart LR
   S3 --> docs
 ```
 
-The stages pass their results through files in `.dev-stack/` in your project root. You can read and edit them. The [output files reference](reference.md#output-files) lists them.
+The stages pass their results through files in `.sstack/` in your project root. You can read and edit them. The [output files reference](reference.md#output-files) lists them.
 
 ## Choose your stages
 

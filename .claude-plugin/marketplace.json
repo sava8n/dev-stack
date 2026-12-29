@@ -1,12 +1,12 @@
 {
-  "name": "dev-stack",
+  "name": "sava8n",
   "description": "Skills and agents for an opinionated development flow.",
   "owner": {
     "name": "Volodymyr Savchenko"
   },
   "plugins": [
     {
-      "name": "dev-stack",
+      "name": "sstack",
       "source": "./",
       "description": "An opinionated development flow with fewer WTFs per minute.",
       "category": "development",

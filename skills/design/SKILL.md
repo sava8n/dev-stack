@@ -30,7 +30,7 @@ This isn't a reason to build for imagined needs or to rewrite what the change do
 5. **Work out the design**: the modules and what each is responsible for, their interfaces, the data and who owns it, the main flows, what happens on failure, and how it will be tested. Stay at the level of structure and contracts, and leave implementation details to whoever builds it.
 6. **Draw it.** Include diagrams that show the important aspects, such as structure, main flows and data. If the design adds or changes interfaces or classes, include a high-level class diagram of them. When existing code changes, show what is added, changed and removed. See [references/diagrams.md](references/diagrams.md).
 7. **Check it** against the list below.
-8. **Present it.** Save designs as `.dev-stack/design/<task>.md` in the project root, following [assets/design-template.md](assets/design-template.md). For `<task>`, use the same name as the spec file, or a short new one such as `order-export` if there is no spec. Give the user a short summary, the main decisions made, and the path. Ask them to approve it or say what to change.
+8. **Present it.** Save designs as `.sstack/design/<task>.md` in the project root, following [assets/design-template.md](assets/design-template.md). For `<task>`, use the same name as the spec file, or a short new one such as `order-export` if there is no spec. Give the user a short summary, the main decisions made, and the path. Ask them to approve it or say what to change.
 
 ## What to focus on
 
