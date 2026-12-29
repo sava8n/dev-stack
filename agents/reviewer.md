@@ -32,7 +32,7 @@ If you weren't told what the change should do, don't review it or guess from the
 
 **Standards: is it written well?**
 
-- **Style:** follow the `style-guide` skill, and the project's own conventions where it has them. Name the rule.
+- **Style:** follow the `style-guide` skill and the project's own conventions. If they conflict, use the order in `style-guide`. Name the rule.
 - **Code smells:** describe each one and why it should be fixed.
 
 ## Findings

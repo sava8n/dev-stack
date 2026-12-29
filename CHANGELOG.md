@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.1 (2026-12-29)
+
+Claude no longer starts the main stages for you, and reviews of multi-step builds cover one step at a time.
+
+### Changed
+
+- Only you can start `to-spec`, `design`, `implement`, and `docs`.
+- Claude starts `council` only when you ask for it or for several independent opinions or attempts.
+- Claude no longer starts `technical-writing` for project documentation. Use `docs`.
+- When `implement` builds in steps, it asks you to commit each step before it starts the next.
+- `design` looks for ways to leave the codebase easier to change. If the existing structure needs work first, it proposes that as a separate step for you to approve.
+- `style-guide` keeps new code free of comments by default, even when the surrounding code has them. A project can override the general style rules explicitly.
+
+### Fixed
+
+- `reviewer` is told about restructuring that you approved in the design, so it does not report that work as something nobody asked for.
+- `reviewer` no longer requires fixes for style problems that were there before the change.
+
 ## 0.2.0 (2026-12-29)
 
 You now manage the flow yourself, one skill at a time, instead of handing the whole task to `lead`.

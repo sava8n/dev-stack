@@ -4,7 +4,7 @@ Look up what each skill and agent does, and where each one writes its output. Fo
 
 ## Skills
 
-Start a skill with `/dev-stack:<name>`. Claude can also start a skill when a task matches its description. Each name below links to the skill's source.
+Start a skill with `/dev-stack:<name>`. Claude can also start a skill when a task matches its description, except for `to-spec`, `design`, `implement`, and `docs`. Only you can start those. Each name below links to the skill's source.
 
 ### [`interview`](../skills/interview/SKILL.md)
 
@@ -82,7 +82,7 @@ Writes and updates project documentation.
 
 ### [`technical-writing`](../skills/technical-writing/SKILL.md)
 
-Gives the writing rules for docs, pull requests, and commit messages.
+Gives the writing rules for specific texts, pull requests, and commit messages.
 
 **Output:** none.
 

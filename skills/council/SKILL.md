@@ -1,6 +1,6 @@
 ---
 name: council
-description: Puts several independent agents on the same question or task, then compares their work and combines the best of it into one result. Use when the user says "council this", wants several opinions or attempts, or has an idea, decision, research question, design or draft where a single attempt could easily miss something or settle on the wrong direction.
+description: Puts several independent agents on the same question or task, then compares their work and combines the best of it into one result. Use when the user says "council this" or asks for several independent opinions or attempts.
 ---
 
 # Council

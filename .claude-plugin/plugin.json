@@ -1,6 +1,6 @@
 {
   "name": "dev-stack",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "An opinionated development flow with fewer WTFs per minute.",
   "author": {
     "name": "Volodymyr Savchenko"

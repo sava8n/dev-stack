@@ -1,6 +1,7 @@
 ---
 name: docs
 description: Writes and updates project documentation. Use when the user wants to document a concept, pipeline, architecture, feature or API, write a guide, tutorial or getting-started page, document a whole project, or review, restructure or update existing docs.
+disable-model-invocation: true
 ---
 
 # Writing Docs

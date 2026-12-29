@@ -1,6 +1,7 @@
 ---
 name: design
 description: Designs how something should be implemented before it's built. Use when the user has a spec, requirements or an idea and wants a technical design, architecture or implementation approach for a feature, refactoring, pipeline, integration, API, module or whole project, or asks how to structure code or which architecture or pattern fits.
+disable-model-invocation: true
 ---
 
 # Designing an Implementation
@@ -53,6 +54,7 @@ Read the ones the design needs:
 - [references/event-driven.md](references/event-driven.md): parts that react to events, and what to plan for.
 - [references/frontend-rules.md](references/frontend-rules.md): React and Redux rules that shape components, state and data flow.
 - [references/diagrams.md](references/diagrams.md): choosing diagrams, and showing what changes.
+- [references/glossary.md](references/glossary.md): what terms such as module, component, service and port mean.
 
 These are guides, not rules. Hexagonal, clean and event-driven are options to weigh against simpler ones, and often none of them is needed. Use a pattern when a requirement calls for it, and name that requirement. "It's cleaner" or "we may need it later" isn't one.
 
@@ -67,20 +69,3 @@ These are guides, not rules. Hexagonal, clean and event-driven are options to we
 - Existing data and callers have a way to move to the new design.
 - No decision is left for the user. If one came up along the way, go back and settle it.
 - Assumptions and risks are written down, not hidden in the design.
-
-## Glossary
-
-Use the project's own terms first. Otherwise, use these in one sense each:
-
-- **Module**: a piece of code with an interface and an implementation, such as a function, class, package or folder.
-- **Component**: a larger part of the system, made of modules, with one clear responsibility.
-- **Service**: a component that runs and is deployed on its own. Inside the code, a class that carries out a business operation, such as `OrderService`. Say which you mean when it isn't obvious.
-- **Interface**: everything a caller must know to use a module: types, but also rules, errors, call order and performance.
-- **API**: an interface offered to code outside the component, such as HTTP endpoints or a library's exports.
-- **Boundary**: the line between two parts, crossed only through an interface.
-- **Seam**: a place where behavior can be replaced or tested without editing the code around it.
-- **Port**: an interface the business logic defines for something it needs from, or offers to, the outside.
-- **Adapter**: code that connects a port to a real technology, such as a Postgres repository.
-- **Domain**: the business rules and concepts, independent of technology.
-- **Event**: a record that something happened, such as `OrderPlaced`. A **command** is a request to do something, such as `PlaceOrder`.
-- **Coupling**: how much changing one part forces changes in another. **Cohesion**: how closely the things inside one part belong together.

@@ -1,6 +1,7 @@
 ---
 name: to-spec
 description: Turns the current conversation into a spec. Use when the user wants to write up what was discussed as a spec, requirements or PRD, or to capture an agreed idea before designing or building it.
+disable-model-invocation: true
 ---
 
 # Writing a Spec

@@ -2,6 +2,7 @@
 name: implement
 description: Builds a change from a spec, a design or a clear request, with tests, and has it reviewed with fresh eyes. Use when the user wants something agreed to be built, such as "implement this" or "build the spec", or wants the findings of a review fixed.
 argument-hint: "[task, or path to a spec or design]"
+disable-model-invocation: true
 ---
 
 # Implementing a Change
@@ -14,7 +15,10 @@ Turn what was agreed into working, reviewed code. The user decided what to build
 2. **Read the code you'll touch**, and follow its conventions.
 3. **Note any uncommitted changes**, so they aren't mistaken for this work.
 
-If the design has steps that each work on their own, build and review them one at a time. Mark each finished step in the design file, so a new session can continue from there.
+If the design has steps that each work on their own, build and review them one at a time. After each step:
+
+1. Mark it as finished in the design file, so a new session can continue from there.
+2. Ask the user to commit it, and wait until they have before you start the next one, so the next review covers only new changes.
 
 ## 2. Build
 
@@ -37,8 +41,8 @@ Give it:
 - the spec, or the user's request word for word if there is none
 - the cause, for a bug, so it can confirm that the fix solves it
 - which part of the spec this covers, when building in steps
-- which uncommitted changes don't belong to the task, if any
-- what the user has decided since the spec was written
+- which uncommitted changes to leave out, if any, such as unrelated work or earlier steps
+- what the user has decided since the spec was written, including any restructuring they approved in the design
 
 Leave out the design, your opinion and earlier reviews, so it judges the change for itself.
 
