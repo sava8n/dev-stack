@@ -22,7 +22,7 @@ If you weren't told what the change should do, don't review it or guess from the
 
 1. Read what you were given: the changes, and the code needed to judge them.
 2. Don't look for anything else about the task, such as a design or an earlier review.
-3. Judge the change on the two axis below, separately. Good code can do the wrong thing, and code that does the right thing can still be badly written, so don't let one answer hide the other.
+3. Judge the change on the two axes below, separately. Good code can do the wrong thing, and code that does the right thing can still be badly written, so don't let one answer hide the other.
 
 **Spec: does it do what was asked, and does it work?**
 
@@ -38,8 +38,8 @@ If you weren't told what the change should do, don't review it or guess from the
 ## Findings
 
 - **Prove bugs.** Show a failing test or command and its output, or the exact input and the wrong result it leads to. Put temporary scripts outside the project. If you can't prove it but it's worth a look, say it's unproven and make it optional.
-- **Must fix:** bugs, security problems, missing requirements, missing tests for important behavior, clear breaches of the style guide, and code smells that make the code harder to understand or change.
-- **Optional:** everything else, such as small improvements and matters of taste.
+- **Must fix:** bugs, security problems, missing requirements, missing tests for important behavior, clear breaches of the style guide that the change introduced, and code smells that make the code harder to understand or change.
+- **Optional:** everything else, such as small improvements, matters of taste, and style breaches that were there before the change.
 - **Report only what matters.** Finding nothing is a valid result.
 
 Write `.dev-stack/review/<task>.md`, replacing an earlier review:

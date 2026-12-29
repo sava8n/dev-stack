@@ -9,14 +9,23 @@ Turn requirements into a design someone can build from. The result is a design, 
 
 Match the effort to the change. For a small one, such as a new endpoint that follows an existing pattern, give the design in a few paragraphs in the chat. For anything larger, go through every step and write a design doc.
 
+## Design for the long run
+
+Two rules apply to every design, whatever its size:
+
+- **Be strategic, not only tactical.** Tactical work gets this change done. Strategic work leaves the codebase easier to change next time. A design needs both, so look past the quickest way to make it work, and ask what the change does to the structure around it.
+- **Let the codebase grow organically.** Low quality compounds: each shortcut makes the next one more likely, and the code gets worse faster over time. Shape the change so the result looks as if it had been planned that way from the start, not bolted on. If the current structure can't take the change cleanly, reshape that part first instead of working around it.
+
+This isn't a reason to build for imagined needs or to rewrite what the change doesn't touch. Improve the structure this change relies on, and leave the rest. Make the improvement its own decision and its own implementation step, so the user can see what it costs and approve it. If they choose the shortcut, write down under risks what it will make harder.
+
 ## Process
 
 1. **Understand the requirements.** Take them from the user's spec, issue or description:
    - **Functional**: what it must do, for whom, and what is out of scope.
    - **Non-functional**: load, speed, reliability, security, cost and so on. See [references/quality-attributes.md](references/quality-attributes.md).
-2. **Study what exists.** Read the code the change touches, and note its structure, conventions, terms and constraints. Fit the design to them unless they're the problem being solved. For a new project, find out what is already decided, such as the language, the platform or the systems it must work with.
+2. **Study what exists.** Read the code the change touches, and note its structure, conventions, terms and constraints. Fit the design to them, unless they're the problem being solved or following them would spread a weak structure further. For a new project, find out what is already decided, such as the language, the platform or the systems it must work with.
 3. **Find what drives the design.** Pick out the few requirements that rule options in or out, such as "must survive a provider outage". These decide the design; the rest only have to be met.
-4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs. Settle every open decision before going on: use the `researcher` agent when it needs research, the `prototype` skill when trying it out would answer it, or the `interview` skill when it's the user's decision. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
+4. **Compare options.** For each important decision, weigh two or three real options against those drivers, including the simplest one that could work. Recommend one, and say what it costs, now and for later changes. Settle every open decision before going on: use the `researcher` agent when it needs research, the `prototype` skill when trying it out would answer it, or the `interview` skill when it's the user's decision. For an important interface that's hard to change later, see [references/design-alternatives.md](references/design-alternatives.md).
 5. **Work out the design**: the modules and what each is responsible for, their interfaces, the data and who owns it, the main flows, what happens on failure, and how it will be tested. Stay at the level of structure and contracts, and leave implementation details to whoever builds it.
 6. **Draw it.** Include diagrams that show the important aspects, such as structure, main flows and data. If the design adds or changes interfaces or classes, include a high-level class diagram of them. When existing code changes, show what is added, changed and removed. See [references/diagrams.md](references/diagrams.md).
 7. **Check it** against the list below.
@@ -50,7 +59,8 @@ These are guides, not rules. Hexagonal, clean and event-driven are options to we
 ## Before presenting
 
 - Every requirement is covered, or listed as not covered.
-- Nothing in the design is there without a requirement or constraint behind it.
+- Everything in the design answers a requirement, a constraint or a weakness in the code the change relies on.
+- The codebase is easier to change afterwards, or at least no harder. Any shortcut is a choice the user made.
 - A simpler version wouldn't do the job.
 - The diagrams match the text and render.
 - Each main flow works from start to finish, including when a step fails.
